@@ -1,0 +1,34 @@
+services:
+  arr-plex-labeler:
+    build: .
+    container_name: arr-plex-labeler
+    restart: unless-stopped
+    ports:
+      - "5026:5000"
+    volumes:
+      - ./config:/config
+    environment:
+      TZ: "Europe/Paris"
+
+      # ── Plex ──────────────────────────────────────────────────────────────
+      PLEX_URL: "[http://10.0.0.55:32400](http://10.0.0.55:32400)"
+      PLEX_TOKEN: "VOTRE_TOKEN_PLEX"
+
+      # ── Radarr (laisser vide si non utilisé) ──────────────────────────────
+      RADARR_URL: "[http://10.0.0.150:7879](http://10.0.0.150:7879)"
+      RADARR_API_KEY: "VOTRE_CLE_API_RADARR"
+
+      # ── Sonarr (laisser vide si non utilisé) ──────────────────────────────
+      SONARR_URL: "[http://10.0.0.150:8990](http://10.0.0.150:8990)"
+      SONARR_API_KEY: "VOTRE_CLE_API_SONARR"
+
+      # ── Web UI & Configuration ────────────────────────────────────────────
+      ENABLE_UI: "true"
+      CONFIG_PATH: "/config/config.json"
+
+      # Valeurs initiales (utilisées uniquement tant que config.json n'existe pas)
+      ALLOWED_TAGS: "tag1, tag2"
+      PLEX_LIBRARIES: ""
+      REMOVE_UNMATCHED: "true"
+      SYNC_INTERVAL_HOURS: "24"
+      SYNC_ON_STARTUP: "false"
